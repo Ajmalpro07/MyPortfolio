@@ -5,10 +5,10 @@
   "displayName": "Ajmal Khan",
   "pfpData": "./assets/avatar.jpg",
   "noteText": "Hellowie !!!",
-  "projectsCount": "2",
-  "designsCount": "17",
+  "projectsCount": "1",
+  "designsCount": "2",
   "followersCount": "536",
-  "bio": "Hobbyist Graphic Designer and Video Editor : )\n\nOC & Design head of NIT-Trichy's fest - Aaveg 27'\nGraphic Designer for Festember - NITT's largest cultural fest\nCommissions taken !!!\n\nHehehe ;-P",
+  "bio": "Hobbyist Graphic Designer and Video Editor : )\n\nOC & Design head of NIT-Trichy's fest - Aaveg 27'\nGraphic Designer for Festember - NITT's largest cultural fest\nCommissions taken !!!\n\nDie-hard Dandadan fan Hehehe ;-P",
   "youtubeUrl": "",
   "freelancerUrl": "ajmalpro2109@gmail.com",
   "links": [
@@ -20,6 +20,22 @@
   "musicTitle": "Creepy Nuts - Otonoke",
   "musicAudioData": "./assets/track.mp3",
   "designs": [
+    {
+      "id": "d_1795876437096",
+      "imageData": "./assets/d_1795876437096_slide_1.png",
+      "slides": [
+        {
+          "type": "image",
+          "src": "./assets/d_1795876437096_slide_1.png",
+          "name": "design101.png"
+        }
+      ],
+      "pinned": false,
+      "title": "Design 101",
+      "caption": "This design was made for a Design basics class that i had hosted for my juniors.\n\nThis is one of the most colorful fun clumsy yet clear design i had ever done ;-P !!!\n\nIt was repurposed from an incomplete design i had made for a casino-themed event, which ended up suiting very well for this fun theme !!!\n\nEvery element in this design - The Cards, Signboard, Poker chips, everything was hand-made with individual shape <3 so it was definitely a challenge to get the shading and vector-ish look right like i wanted it. But hey ! it looks cozy-beautiful !\n\nDefinitely a Favourite design for sureeee <3",
+      "likes": 0,
+      "date": "Nov 2026"
+    },
     {
       "id": "d_1795855661568",
       "imageData": "./assets/d_1795855661568_slide_1.png",
