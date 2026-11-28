@@ -21,22 +21,6 @@
   "musicAudioData": "./assets/track.mp3",
   "designs": [
     {
-      "id": "d_1795876437096",
-      "imageData": "./assets/d_1795876437096_slide_1.png",
-      "slides": [
-        {
-          "type": "image",
-          "src": "./assets/d_1795876437096_slide_1.png",
-          "name": "design101.png"
-        }
-      ],
-      "pinned": false,
-      "title": "Design 101",
-      "caption": "This design was made for a Design basics class that i had hosted for my juniors.\n\nThis is one of the most colorful fun clumsy yet clear design i had ever done ;-P !!!\n\nIt was repurposed from an incomplete design i had made for a casino-themed event, which ended up suiting very well for this fun theme !!!\n\nEvery element in this design - The Cards, Signboard, Poker chips, everything was hand-made with individual shape <3 so it was definitely a challenge to get the shading and vector-ish look right like i wanted it. But hey ! it looks cozy-beautiful !\n\nDefinitely a Favourite design for sureeee <3",
-      "likes": 0,
-      "date": "Nov 2026"
-    },
-    {
       "id": "d_1795855661568",
       "imageData": "./assets/d_1795855661568_slide_1.png",
       "slides": [
@@ -71,7 +55,24 @@
       "caption": "This design was made for Aaveg inductions.\nIt had to catch the attention of the student so that they would apply to the club.\nIt also had to explain what each team stood for while making it look cooool !!!\n\nI was in love with how persona 5 looked and i really wanted to make a design out of that style and this was a peak opportunity :-D\n\nI added the classic persona menu and the stars and the concentric circles, i gave each team a different color suiting the feel of the team. Many design elements and fonts we're directly inspired from the game itself ! i also added team pictures to showcase the nostalgia.\n\nI had researched the design for so much longer so the final design translated the feel perfectly ;-p\n\nIt ended up becoming one of my best and favourite works and turned out so much cooler than i imagined just as cool as persona.",
       "likes": 0,
       "date": "Oct 2026"
+    },
+    {
+      "id": "d_1795876437096",
+      "imageData": "./assets/d_1795876437096_slide_1.png",
+      "slides": [
+        {
+          "type": "image",
+          "src": "./assets/d_1795876437096_slide_1.png",
+          "name": "design101.png"
+        }
+      ],
+      "pinned": false,
+      "title": "Design 101",
+      "caption": "This design was made for a Design basics class that i had hosted for my juniors.\n\nThis is one of the most colorful fun clumsy yet clear design i had ever done ;-P !!!\n\nIt was repurposed from an incomplete design i had made for a casino-themed event, which ended up suiting very well for this fun theme !!!\n\nEvery element in this design - The Cards, Signboard, Poker chips, everything was hand-made with individual shape <3 so it was definitely a challenge to get the shading and vector-ish look right like i wanted it. But hey ! it looks cozy-beautiful !\n\nDefinitely a Favourite design for sureeee <3",
+      "likes": 0,
+      "date": "Nov 2026"
     }
   ],
-  "videos": []
+  "videos": [],
+  "projects": []
 }
