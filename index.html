@@ -1222,6 +1222,28 @@
     const STORE_NAME = "portfolioStore";
     const STATE_KEY = "portfolioState";
     const LIKED_STORAGE_KEY = "visitor_liked_designs_v1";
+    const LIKE_DELTAS_KEY = "visitor_like_deltas_v1";
+
+    function getLikeDeltas() {
+      try {
+        return JSON.parse(localStorage.getItem(LIKE_DELTAS_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveLikeDeltas(deltas) {
+      try {
+        localStorage.setItem(LIKE_DELTAS_KEY, JSON.stringify(deltas));
+      } catch (e) {}
+    }
+
+    function getEffectiveLikes(item) {
+      const base = Number(item.likes ?? 0);
+      const deltas = getLikeDeltas();
+      const delta = Number(deltas[item.id] ?? 0);
+      return Math.max(0, base + delta);
+    }
     const CHANNEL_NAME = "design_portfolio_sync_v1";
     const REMOTE_DATA_URL = "./portfolio-data.json";
 
@@ -1571,7 +1593,7 @@
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 20.5s-7.5-4.8-9.2-9.2C1.5 8 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.5 4.5 6.8-1.7 4.4-9.2 9.2-9.2 9.2z"/>
               </svg>
-              ${item.likes ?? 0}
+              ${getEffectiveLikes(item)}
             </span>
           </div>
         `;
@@ -1659,7 +1681,7 @@
       const isLiked = likedSet.has(item.id);
       const likeBtn = document.getElementById("modalLikeBtn");
       likeBtn.classList.toggle("liked", isLiked);
-      const count = item.likes ?? 0;
+      const count = getEffectiveLikes(item);
       document.getElementById("modalLikesCount").textContent = `${count} ${count === 1 ? "like" : "likes"}`;
     }
 
@@ -1670,6 +1692,8 @@
       if (!item) return;
 
       const likedSet = getVisitorLikedSet();
+      const deltas = getLikeDeltas();
+      const currentDelta = Number(deltas[item.id] ?? 0);
       const alreadyLiked = likedSet.has(item.id);
 
       if (forceLikeOnly && alreadyLiked) {
@@ -1679,14 +1703,15 @@
 
       if (alreadyLiked) {
         likedSet.delete(item.id);
-        item.likes = Math.max(0, (item.likes ?? 0) - 1);
+        deltas[item.id] = currentDelta - 1;
       } else {
         likedSet.add(item.id);
-        item.likes = (item.likes ?? 0) + 1;
+        deltas[item.id] = currentDelta + 1;
         triggerHeartBurst();
       }
 
       saveVisitorLikedSet(likedSet);
+      saveLikeDeltas(deltas);
       updateModalLikeUI(item);
       renderGrid();
       await saveStateToDB(state);
