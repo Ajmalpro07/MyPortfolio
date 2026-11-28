@@ -1,0 +1,61 @@
+{
+  "theme": "dark",
+  "isPrivate": true,
+  "username": "ajmal_pro07",
+  "displayName": "Ajmal Khan",
+  "pfpData": "./assets/avatar.jpg",
+  "noteText": "Hellowie !!!",
+  "projectsCount": "2",
+  "designsCount": "17",
+  "followersCount": "567",
+  "bio": "Hobbyist Designer : )\n\nOC & Design head of NIT-Trichy's fest - Aaveg 27'\nDesigner for Festember - NITT's largest cultural fest\nCommissions taken !!!\n\nHehehe ;-P",
+  "youtubeUrl": "",
+  "freelancerUrl": "",
+  "links": [
+    {
+      "title": "Mail",
+      "url": "ajmalpro2109@gmail.com"
+    }
+  ],
+  "musicTitle": "Creepy Nuts - Otonoke",
+  "musicAudioData": "./assets/track.mp3",
+  "designs": [
+    {
+      "id": "d_1795855661568",
+      "imageData": "./assets/d_1795855661568_slide_1.png",
+      "slides": [
+        {
+          "type": "image",
+          "src": "./assets/d_1795855661568_slide_1.png",
+          "name": "main.png"
+        },
+        {
+          "type": "image",
+          "src": "./assets/d_1795855661568_slide_2.png",
+          "name": "design.png"
+        },
+        {
+          "type": "image",
+          "src": "./assets/d_1795855661568_slide_3.png",
+          "name": "content.png"
+        },
+        {
+          "type": "image",
+          "src": "./assets/d_1795855661568_slide_4.png",
+          "name": "operations.png"
+        },
+        {
+          "type": "image",
+          "src": "./assets/d_1795855661568_slide_5.png",
+          "name": "photog.png"
+        }
+      ],
+      "pinned": false,
+      "title": "Aaveg27' Inductions Post",
+      "caption": "This was a design made for Aaveg 27' inductions",
+      "likes": 0,
+      "date": "Sep 2026"
+    }
+  ],
+  "videos": []
+}
