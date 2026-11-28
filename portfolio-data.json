@@ -5,10 +5,10 @@
   "displayName": "Ajmal Khan",
   "pfpData": "./assets/avatar.jpg",
   "noteText": "Hellowie !!!",
-  "projectsCount": "1",
-  "designsCount": "2",
+  "projectsCount": "0",
+  "designsCount": "5",
   "followersCount": "536",
-  "bio": "Hobbyist Graphic Designer and Video Editor : )\n\nOC & Design head of NIT-Trichy's fest - Aaveg 27'\nGraphic Designer for Festember - NITT's largest cultural fest\nCommissions taken !!!\n\nDie-hard Dandadan fan Hehehe ;-P",
+  "bio": "Hobbyist Graphic Designer and Video Editor : )\n\nOC & Design head of NIT-Trichy's fest - Aaveg 27'\nGraphic Designer for Festember - NITT's largest cultural fest\n\nNo AI Used <3\nHeartfelt Design Only  : p\nCommissions taken :^I ~ +91 81223 75808\n\nDie-hard Dandadan fan Hehehe ;-P",
   "youtubeUrl": "",
   "freelancerUrl": "ajmalpro2109@gmail.com",
   "links": [
@@ -57,6 +57,22 @@
       "date": "Oct 2026"
     },
     {
+      "id": "d_1795878382788",
+      "imageData": "./assets/d_1795878382788_slide_1.png",
+      "slides": [
+        {
+          "type": "image",
+          "src": "./assets/d_1795878382788_slide_1.png",
+          "name": "MMF poster.png"
+        }
+      ],
+      "pinned": false,
+      "title": "Mr. & Ms. Fresher",
+      "caption": "This design was made for a Pageant x Talent Scout event to obtain registrations.\n\nMe and a Friend had worked on this design. The reference was to make it look Hot and Fiery and Amazing ;-)\n\nThe initial draft of the design was very simple and hopeless so we had almost given up on the design. But as a last resort i tried adding more elements to the scene and a quote/text at the bottom and the background gradient. That took the design to a whole-nother look and feel !!!\n\nIt came out soo good i could call it a once-in-a-lifetime clutch !!!\n\nThis poster ended up getting so many registrations for this event and it's definitely one of the very Hopeful designs i've made :-D",
+      "likes": 0,
+      "date": "Sep 2026"
+    },
+    {
       "id": "d_1795876437096",
       "imageData": "./assets/d_1795876437096_slide_1.png",
       "slides": [
@@ -71,6 +87,43 @@
       "caption": "This design was made for a Design basics class that i had hosted for my juniors.\n\nThis is one of the most colorful fun clumsy yet clear design i had ever done ;-P !!!\n\nIt was repurposed from an incomplete design i had made for a casino-themed event, which ended up suiting very well for this fun theme !!!\n\nEvery element in this design - The Cards, Signboard, Poker chips, everything was hand-made with individual shape <3 so it was definitely a challenge to get the shading and vector-ish look right like i wanted it. But hey ! it looks cozy-beautiful !\n\nDefinitely a Favourite design for sureeee <3",
       "likes": 0,
       "date": "Nov 2026"
+    },
+    {
+      "id": "d_1795879038667",
+      "imageData": "./assets/d_1795879038667_slide_1.png",
+      "slides": [
+        {
+          "type": "image",
+          "src": "./assets/d_1795879038667_slide_1.png",
+          "name": "PaperDressPost.png"
+        }
+      ],
+      "pinned": true,
+      "title": "Paper Dress Making",
+      "caption": "This is the most tedious design i've ever made !!! My Best Work Till date. period.\n\nI spent a whole day brainstorming this design, going through three-four idea drafts.\n\nThe first design draft i made was a recreation of a mall window having these paper dresses in them. The design felt very off and it didn't give much highlight to the main paper dress of the event and was highly distracting !\n\nI scrapped that design. Hours of Work. Sacrificed for perfection and vision.\n\nI scrolled through instagram to find the perfect idea and ended up on a layered-paper-cutting-design (which is seen in the roses around the main dress). There was plenty of empty space around which was bothering me stilll.\n\nI came across a scrapbook idea which clicked the whole thing and i started filling up the spaces with beautiful diary-like elements and a sweater-pattern font.\n\nVoila ! A Fantabulous & Exquisite Design !!! My Best work Ever  ;-D",
+      "likes": 0,
+      "date": "Jan 2026"
+    },
+    {
+      "id": "d_1795878558661",
+      "imageData": "./assets/d_1795878558661_slide_1.png",
+      "slides": [
+        {
+          "type": "image",
+          "src": "./assets/d_1795878558661_slide_1.png",
+          "name": "CuephoriaPost27.png"
+        },
+        {
+          "type": "image",
+          "src": "./assets/d_1795878558661_slide_2.png",
+          "name": "CuephoriaPost.png"
+        }
+      ],
+      "pinned": false,
+      "title": "Sponsor Promotion",
+      "caption": "This design was made overnight for a fest sponsor to promote their Gaming Cafe !\n\nThe cafe is a wonderful place for students to hang out and This Design gave them a good amount of visitors who ended up becoming regulars ( Like myself ;-p )",
+      "likes": 0,
+      "date": "Sep 2026"
     }
   ],
   "videos": [],
