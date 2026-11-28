@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Portfolio</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-elevated: #f5f5f5;
+      --bg-pill: #efefef;
+      --bg-pill-hover: #dbdbdb;
+      --bg-note: #ffffff;
+      --text-primary: #000000;
+      --text-secondary: #737373;
+      --text-link: #00376b;
+      --border: #dbdbdb;
+      --border-subtle: #efefef;
+      --tab-active: #000000;
+      --tab-inactive: #8e8e8e;
+      --red-dot: #ff3040;
+      --heart-red: #ff3040;
+      --modal-backdrop: rgba(0, 0, 0, 0.72);
+      --modal-bg: #ffffff;
+      --shadow-note: 0 4px 14px rgba(0, 0, 0, 0.14);
+    }
+
+    html.dark {
+      --bg: #0c1014;
+      --bg-elevated: #181c20;
+      --bg-pill: #25292e;
+      --bg-pill-hover: #32373d;
+      --bg-note: #262a2e;
+      --text-primary: #f5f5f5;
+      --text-secondary: #a8a8a8;
+      --text-link: #e0f1ff;
+      --border: #262a2e;
+      --border-subtle: #1e2226;
+      --tab-active: #ffffff;
+      --tab-inactive: #737373;
+      --red-dot: #ff3040;
+      --heart-red: #ff3040;
+      --modal-backdrop: rgba(0, 0, 0, 0.82);
+      --modal-bg: #181c20;
+      --shadow-note: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* ================= CENTERED SHELL (Mobile & Desktop) ================= */
+    .main-wrapper {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 48px;
+    }
+
+    .centered-shell {
+      width: 100%;
+      max-width: 935px;
+      margin: 0 auto;
+    }
+
+    /* ================= TOP HEADER BAR ================= */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 52px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg);
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .top-header {
+        height: 60px;
+        padding: 0 24px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .header-center {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      max-width: 62vw;
+    }
+
+    @media (min-width: 768px) {
+      .header-center {
+        font-size: 20px;
+      }
+    }
+
+    .username-truncate {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .red-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--red-dot);
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      padding: 4px;
+      border-radius: 8px;
+      transition: background-color 0.15s, transform 0.1s;
+    }
+
+    .icon-btn:hover {
+      background-color: var(--bg-pill);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    /* ================= PROFILE HEADER ================= */
+    .profile-top-section {
+      padding: 14px 16px 14px;
+    }
+
+    @media (min-width: 768px) {
+      .profile-top-section {
+        padding: 36px 24px 28px;
+      }
+    }
+
+    .profile-identity-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    @media (min-width: 768px) {
+      .profile-identity-row {
+        align-items: flex-start;
+        gap: 64px;
+        padding-left: 24px;
+      }
+    }
+
+    .avatar-note-wrapper {
+      position: relative;
+      flex-shrink: 0;
+      width: 86px;
+      height: 86px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .avatar-note-wrapper {
+        width: 150px;
+        height: 150px;
+        margin-top: 20px;
+      }
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background-color: var(--bg-pill);
+    }
+
+    .note-bubble {
+      position: absolute;
+      top: -26px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--bg-note);
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      line-height: 1.24;
+      padding: 6px 12px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-note);
+      width: max-content;
+      min-width: 112px;
+      max-width: 144px;
+      text-align: center;
+      z-index: 5;
+      pointer-events: none;
+      user-select: none;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      word-break: break-word;
+    }
+
+    .note-bubble.has-text {
+      color: var(--text-primary);
+    }
+
+    .note-tail-lg {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--bg-note);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .note-tail-sm {
+      position: absolute;
+      top: 24px;
+      left: 23px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--bg-note);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    @media (min-width: 768px) {
+      .note-bubble {
+        top: -28px;
+        font-size: 13px;
+        padding: 8px 16px;
+        min-width: 146px;
+        max-width: 215px;
+        border-radius: 18px;
+      }
+      .note-tail-lg {
+        top: 22px;
+        left: 28px;
+        width: 11px;
+        height: 11px;
+      }
+      .note-tail-sm {
+        top: 32px;
+        left: 37px;
+        width: 6px;
+        height: 6px;
+      }
+    }
+
+    .profile-info-col {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .desktop-top-row {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-top-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      .desktop-username-group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 20px;
+        font-weight: 400;
+        margin-right: 8px;
+      }
+    }
+
+    .mobile-display-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-display-name {
+        display: none;
+      }
+    }
+
+    .desktop-display-name {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-display-name {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+    }
+
+    .stats-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 255px;
+    }
+
+    @media (min-width: 768px) {
+      .stats-row {
+        justify-content: flex-start;
+        gap: 40px;
+        max-width: none;
+        margin-bottom: 18px;
+      }
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .stat-item {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 5px;
+        font-size: 16px;
+      }
+    }
+
+    .stat-num {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    @media (min-width: 768px) {
+      .stat-label {
+        font-size: 16px;
+      }
+    }
+
+    .bio-music-links-block {
+      margin-top: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .bio-music-links-block {
+        margin-top: 0;
+      }
+    }
+
+    .bio-text {
+      font-size: 14px;
+      line-height: 1.38;
+      white-space: pre-line;
+      word-break: break-word;
+      color: var(--text-primary);
+    }
+
+    .bio-text .mention,
+    .bio-text .hashtag {
+      color: var(--text-link);
+    }
+
+    .links-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-link);
+    }
+
+    .links-row a:hover {
+      text-decoration: underline;
+    }
+
+    .music-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .music-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background-color: var(--bg-pill);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      max-width: 290px;
+      transition: background-color 0.15s;
+    }
+
+    .music-pill:hover {
+      background-color: var(--bg-pill-hover);
+    }
+
+    .music-pill-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+      width: 12px;
+      flex-shrink: 0;
+    }
+    .eq-bars span {
+      display: block;
+      width: 2.5px;
+      background: var(--text-primary);
+      border-radius: 1px;
+      animation: eqBounce 0.6s infinite ease-in-out alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes eqBounce {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    .mobile-actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-actions-row {
+        display: none;
+      }
+    }
+
+    .ig-btn {
+      height: 32px;
+      padding: 0 16px;
+      border-radius: 8px;
+      background-color: var(--bg-pill);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: background-color 0.15s;
+    }
+
+    .ig-btn:hover {
+      background-color: var(--bg-pill-hover);
+    }
+
+    .ig-btn-flex {
+      flex: 1;
+    }
+
+    /* ================= PROFILE TABS ================= */
+    .profile-tabs {
+      display: flex;
+      align-items: center;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 4px;
+    }
+
+    @media (min-width: 768px) {
+      .profile-tabs {
+        justify-content: center;
+        gap: 60px;
+        border-top: 1px solid var(--border);
+        margin-top: 16px;
+      }
+    }
+
+    .tab-btn {
+      flex: 1;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--tab-inactive);
+      position: relative;
+      transition: color 0.15s;
+    }
+
+    @media (min-width: 768px) {
+      .tab-btn {
+        flex: 0 0 auto;
+        height: 52px;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+      }
+    }
+
+    .tab-label-desktop {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .tab-label-desktop {
+        display: inline;
+      }
+    }
+
+    .tab-btn.active {
+      color: var(--tab-active);
+    }
+
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1.5px;
+      background-color: var(--tab-active);
+    }
+
+    @media (min-width: 768px) {
+      .tab-btn.active::after {
+        bottom: auto;
+        top: -1px;
+        height: 1px;
+      }
+    }
+
+    /* ================= 3-COLUMN VERTICAL 3:4 PORTRAIT GRID ================= */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2px;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .posts-grid {
+        gap: 4px;
+      }
+    }
+
+    .grid-item {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: var(--bg-elevated);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .grid-item img,
+    .grid-item video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .grid-badge-top-right {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      color: #ffffff;
+      filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.65));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+      gap: 5px;
+    }
+
+    .grid-hover-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.36);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      z-index: 3;
+    }
+
+    @media (hover: hover) {
+      .grid-item:hover .grid-hover-overlay {
+        opacity: 1;
+      }
+    }
+
+    .hover-stat {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .empty-tab-state {
+      padding: 72px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    /* ================= DESIGN SHOWCASE LIGHTBOX MODAL (Strict 3:4 Vertical 1080x1350 Ratio) ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .post-modal {
+      background: var(--modal-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 92vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (min-width: 768px) {
+      .post-modal {
+        flex-direction: row;
+        height: 600px;
+      }
+    }
+
+    .modal-media {
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 54vh;
+      margin: 0 auto;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    @media (min-width: 768px) {
+      .modal-media {
+        height: 100%;
+        width: auto;
+        aspect-ratio: 3 / 4;
+        flex-shrink: 0;
+        max-height: none;
+      }
+    }
+
+    .modal-media img,
+    .modal-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Sleek Frosted-Glass Carousel Navigation Buttons */
+    .carousel-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(20, 24, 30, 0.58);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: background-color 0.16s ease, transform 0.14s ease, opacity 0.16s ease;
+      opacity: 0.88;
+    }
+
+    .carousel-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      opacity: 1;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .carousel-nav-btn:active {
+      transform: translateY(-50%) scale(0.94);
+    }
+
+    .carousel-prev {
+      left: 12px;
+    }
+
+    .carousel-next {
+      right: 12px;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      z-index: 6;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+      transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+
+    .carousel-dot.active {
+      background: #ffffff;
+      transform: scale(1.25);
+    }
+
+    .double-tap-heart {
+      position: absolute;
+      width: 84px;
+      height: 84px;
+      color: #ffffff;
+      filter: drop-shadow(0 4px 16px rgba(0,0,0,0.5));
+      opacity: 0;
+      transform: scale(0.4);
+      pointer-events: none;
+      transition: transform 0.25s cubic-bezier(0.17, 0.89, 0.32, 1.49), opacity 0.25s ease;
+      z-index: 7;
+    }
+    .double-tap-heart.pop {
+      opacity: 0.95;
+      transform: scale(1);
+    }
+
+    .modal-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+      min-width: 0;
+    }
+
+    @media (min-width: 768px) {
+      .modal-details {
+        border-top: none;
+        border-left: 1px solid var(--border);
+      }
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .modal-user img {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .modal-body {
+      padding: 16px;
+      flex: 1;
+      overflow-y: auto;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .design-title-tag {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .design-caption-text {
+      white-space: pre-line;
+      color: var(--text-primary);
+    }
+
+    .modal-likes-bar {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .like-action-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .like-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      transition: transform 0.15s cubic-bezier(0.17, 0.89, 0.32, 1.49);
+    }
+
+    .like-btn:active {
+      transform: scale(1.25);
+    }
+
+    .like-btn.liked svg {
+      fill: var(--heart-red);
+      stroke: var(--heart-red);
+    }
+
+    .likes-count-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-date-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .links-sheet {
+      background: var(--modal-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 380px;
+      overflow: hidden;
+    }
+
+    .links-sheet-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .links-sheet-item:last-child {
+      border-bottom: none;
+    }
+    .links-sheet-item:hover {
+      background: var(--bg-pill);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text-primary);
+      color: var(--bg);
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 200;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <main class="main-wrapper">
+    <div class="centered-shell">
+
+      <!-- Top Header Bar -->
+      <header class="top-header">
+        <div class="header-left">
+          <a id="headerPlayBtn" class="icon-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube">
+            <svg id="headerPlaySvg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="6 4 20 12 6 20 6 4"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="header-center">
+          <svg id="headerLockIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+          <span id="headerUsername" class="username-truncate">ajmal_pro</span>
+          <span class="red-dot"></span>
+        </div>
+
+        <div class="header-right">
+          <a id="paperPlaneBtn" class="icon-btn" href="https://www.freelancer.com" target="_blank" rel="noopener noreferrer" title="Freelancer" aria-label="Freelancer">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </a>
+
+          <button id="themeToggleBtn" class="icon-btn" type="button" title="Toggle Dark / Light Mode" aria-label="Toggle Theme">
+            <svg id="themeSunIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/>
+              <line x1="12" y1="2" x2="12" y2="4"/>
+              <line x1="12" y1="20" x2="12" y2="22"/>
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/>
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/>
+              <line x1="2" y1="12" x2="4" y2="12"/>
+              <line x1="20" y1="12" x2="22" y2="12"/>
+              <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/>
+              <line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/>
+            </svg>
+            <svg id="themeMoonIcon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Profile Container -->
+      <div class="profile-container">
+        <section class="profile-top-section">
+          <div class="profile-identity-row">
+
+            <div class="avatar-note-wrapper">
+              <div id="noteBubble" class="note-bubble">Designing interfaces &amp; visuals</div>
+              <div class="note-tail-lg"></div>
+              <div class="note-tail-sm"></div>
+              <img id="profilePfp" class="avatar-img" src="" alt="Profile Picture" />
+            </div>
+
+            <div class="profile-info-col">
+
+              <div class="desktop-top-row">
+                <div class="desktop-username-group">
+                  <svg id="desktopLockIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="4" y="11" width="16" height="10" rx="2.5"/>
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+                  </svg>
+                  <span id="desktopUsername">ajmal_pro</span>
+                </div>
+                <a id="igOfficialBtnDesktop" class="ig-btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <button class="ig-btn" type="button" onclick="copyShareLink()">Share profile</button>
+              </div>
+
+              <div id="mobileDisplayName" class="mobile-display-name">Ajmal Khan</div>
+
+              <div class="stats-row">
+                <div class="stat-item">
+                  <span id="statProjects" class="stat-num">13</span>
+                  <span class="stat-label">projects</span>
+                </div>
+                <div class="stat-item">
+                  <span id="statDesigns" class="stat-num">48</span>
+                  <span class="stat-label">designs</span>
+                </div>
+                <div class="stat-item">
+                  <span id="statFollowers" class="stat-num">535</span>
+                  <span class="stat-label">followers</span>
+                </div>
+              </div>
+
+              <div class="desktop-only-bio" id="desktopBioSlot"></div>
+
+            </div>
+          </div>
+
+          <div class="bio-music-links-block" id="profileDetailsBlock">
+            <div id="desktopDisplayName" class="desktop-display-name">Ajmal Khan</div>
+            <div id="bioText" class="bio-text">Visual &amp; UI/UX Designer</div>
+
+            <div id="linksContainer" class="links-row" style="display: none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" style="transform: rotate(-45deg); flex-shrink: 0;">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+              <a id="primaryLinkAnchor" href="#" target="_blank" rel="noopener noreferrer"></a>
+              <button id="extraLinksBtn" type="button" style="color: var(--text-primary); font-weight: 600;"></button>
+            </div>
+
+            <div class="music-pills-row">
+              <button id="musicPillBtn" class="music-pill" type="button" title="Play / Pause Music">
+                <span id="musicPlayIcon" style="display: inline-flex; align-items: center;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                    <polygon points="6 4 20 12 6 20 6 4"/>
+                  </svg>
+                </span>
+                <span id="musicEqIcon" class="eq-bars" style="display: none;">
+                  <span></span><span></span><span></span>
+                </span>
+                <span id="musicTrackLabel" class="music-pill-title">Why'd You Only Call Me When You're...</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mobile-actions-row">
+            <a id="igOfficialBtnMobile" class="ig-btn ig-btn-flex" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <button class="ig-btn ig-btn-flex" type="button" onclick="copyShareLink()">Share profile</button>
+          </div>
+        </section>
+
+        <!-- Grid Navigation Bar -->
+        <nav class="profile-tabs" aria-label="Portfolio Sections">
+          <button class="tab-btn active" data-tab="designs" type="button" aria-label="Designs">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="1"/>
+              <line x1="9" y1="3" x2="9" y2="21"/>
+              <line x1="15" y1="3" x2="15" y2="21"/>
+              <line x1="3" y1="9" x2="21" y2="9"/>
+              <line x1="3" y1="15" x2="21" y2="15"/>
+            </svg>
+            <span class="tab-label-desktop">Designs</span>
+          </button>
+
+          <button class="tab-btn" data-tab="videos" type="button" aria-label="Videos">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="4"/>
+              <line x1="3" y1="8.5" x2="21" y2="8.5"/>
+              <line x1="8.5" y1="3" x2="10.5" y2="8.5"/>
+              <line x1="14.5" y1="3" x2="16.5" y2="8.5"/>
+              <polygon points="10 12 15.5 15 10 18 10 12" fill="currentColor" stroke="none"/>
+            </svg>
+            <span class="tab-label-desktop">Videos</span>
+          </button>
+
+          <button class="tab-btn" data-tab="showcase" type="button" aria-label="Showcase">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span class="tab-label-desktop">Mentions</span>
+          </button>
+        </nav>
+
+        <!-- 3-Column Vertical 3:4 Portrait Grid -->
+        <section id="postsGrid" class="posts-grid" aria-label="Design Grid"></section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Design Showcase Modal -->
+  <div id="postModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="post-modal">
+      <div class="modal-media" id="modalMediaContainer">
+        <div id="modalCarouselStage" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;"></div>
+        <button id="carouselPrevBtn" class="carousel-nav-btn carousel-prev" type="button" aria-label="Previous slide" style="display: none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+        <button id="carouselNextBtn" class="carousel-nav-btn carousel-next" type="button" aria-label="Next slide" style="display: none;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"/>
+          </svg>
+        </button>
+        <div id="carouselDots" class="carousel-dots" style="display: none;"></div>
+        <svg id="doubleTapHeart" class="double-tap-heart" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 20.5s-7.5-4.8-9.2-9.2C1.5 8 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.5 4.5 6.8-1.7 4.4-9.2 9.2-9.2 9.2z"/>
+        </svg>
+      </div>
+      <div class="modal-details">
+        <div class="modal-header">
+          <div class="modal-user">
+            <img id="modalUserPfp" src="" alt="" />
+            <span id="modalUsername">ajmal_pro</span>
+          </div>
+          <button id="closeModalBtn" type="button" style="font-size: 24px; line-height: 1; padding: 4px;">&times;</button>
+        </div>
+
+        <div class="modal-body">
+          <div id="modalDesignTitle" class="design-title-tag"></div>
+          <p class="design-caption-text"><strong id="modalCaptionUser">ajmal_pro</strong> <span id="modalCaptionText"></span></p>
+        </div>
+
+        <div class="modal-likes-bar">
+          <div class="like-action-group">
+            <button id="modalLikeBtn" class="like-btn" type="button" aria-label="Like Design">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 20.5s-7.5-4.8-9.2-9.2C1.5 8 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.5 4.5 6.8-1.7 4.4-9.2 9.2-9.2 9.2z"/>
+              </svg>
+            </button>
+            <span id="modalLikesCount" class="likes-count-label">142 likes</span>
+          </div>
+          <span id="modalDateText" class="modal-date-label">Recently</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Social & Freelancer Links Sheet Modal -->
+  <div id="linksModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="links-sheet">
+      <div class="modal-header">
+        <span style="font-weight: 700; font-size: 15px;">Links &amp; Contact</span>
+        <button id="closeLinksModalBtn" type="button" style="font-size: 22px; line-height: 1;">&times;</button>
+      </div>
+      <div id="linksSheetBody"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const DB_NAME = "DesignPortfolioDB";
+    const DB_VERSION = 1;
+    const STORE_NAME = "portfolioStore";
+    const STATE_KEY = "portfolioState";
+    const LIKED_STORAGE_KEY = "visitor_liked_designs_v1";
+    const CHANNEL_NAME = "design_portfolio_sync_v1";
+    const REMOTE_DATA_URL = "./portfolio-data.json";
+
+    function createSvgPlaceholder(bg1, bg2, title, subtitle) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="1080" height="1350" fill="url(#g)"/>
+        <text x="50%" y="48%" fill="#ffffff" font-family="sans-serif" font-size="48" font-weight="700" text-anchor="middle">${title}</text>
+        <text x="50%" y="54%" fill="rgba(255,255,255,0.8)" font-family="sans-serif" font-size="28" text-anchor="middle">${subtitle}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    const DEFAULT_STATE = {
+      theme: "dark",
+      isPrivate: false,
+      username: "ajmal_pro",
+      displayName: "Ajmal Khan",
+      pfpData: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      noteText: "Designing interfaces & visuals",
+      projectsCount: "13",
+      designsCount: "48",
+      followersCount: "535",
+      bio: "Visual & UI/UX Designer\nCrafting clean digital experiences & illustrations.",
+      youtubeUrl: "https://www.youtube.com",
+      freelancerUrl: "https://www.freelancer.com",
+      links: [
+        { title: "Freelancer Profile", url: "https://www.freelancer.com" },
+        { title: "Behance Portfolio", url: "https://www.behance.net" },
+        { title: "Dribbble", url: "https://dribbble.com" }
+      ],
+      musicTitle: "Why'd You Only Call Me When You're...",
+      musicAudioData: "",
+      designs: [
+        {
+          id: "d1",
+          imageData: createSvgPlaceholder("#12241c", "#2d1a14", "Neon Audio Console UI", "Product Design Case Study"),
+          slides: [
+            { type: "image", src: createSvgPlaceholder("#12241c", "#2d1a14", "Neon Audio Console UI", "1080x1350 Case Study") },
+            { type: "image", src: createSvgPlaceholder("#1b2e26", "#3a2219", "Console Telemetry & Knobs", "Slide 2 Carousel") }
+          ],
+          pinned: true,
+          title: "Neon Audio Console UI",
+          caption: "Designed a low-light tactile mixing console interface with real-time waveform telemetry and custom rotary controls.",
+          likes: 142,
+          date: "Nov 2026"
+        },
+        {
+          id: "d2",
+          imageData: createSvgPlaceholder("#2b1e16", "#4a3324", "Editorial Poster Series", "Typography & Layout"),
+          slides: [
+            { type: "image", src: createSvgPlaceholder("#2b1e16", "#4a3324", "Editorial Poster Series", "Typography & Layout") }
+          ],
+          pinned: false,
+          title: "Editorial Poster Series",
+          caption: "Experimental Swiss-grid poster series blending bold condensed display type with distressed textures.",
+          likes: 98,
+          date: "Oct 2026"
+        }
+      ],
+      videos: []
+    };
+
+    let state = structuredClone(DEFAULT_STATE);
+    let activeTab = "designs";
+    let currentOpenItemId = null;
+    let currentOpenCategory = "designs";
+    let currentSlideIndex = 0;
+    let isPlayingAudio = false;
+    let audioEl = new Audio();
+    let audioCtx = null;
+    let synthInterval = null;
+
+    function normalizeUrl(url, fallback) {
+      const u = (url || "").trim();
+      if (!u) return fallback;
+      return u.startsWith("http://") || u.startsWith("https://") ? u : "https://" + u;
+    }
+
+    function getItemSlides(item) {
+      if (Array.isArray(item.slides) && item.slides.length > 0) {
+        return item.slides;
+      }
+      if (item.videoData) {
+        return [{ type: "video", src: item.videoData }];
+      }
+      return [{ type: "image", src: item.imageData || "" }];
+    }
+
+    function openDatabase() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadStateFromGitHubJson() {
+      try {
+        const res = await fetch(`${REMOTE_DATA_URL}?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return null;
+        const json = await res.json();
+        if (json && typeof json === "object") {
+          return { ...structuredClone(DEFAULT_STATE), ...json };
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    async function loadStateFromDB() {
+      try {
+        const db = await openDatabase();
+        return await new Promise((resolve) => {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.get(STATE_KEY);
+          req.onsuccess = () => {
+            if (req.result) {
+              resolve({ ...structuredClone(DEFAULT_STATE), ...req.result });
+            } else {
+              resolve(null);
+            }
+          };
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function saveStateToDB(updatedState) {
+      try {
+        const db = await openDatabase();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          const store = tx.objectStore(STORE_NAME);
+          const req = store.put(updatedState, STATE_KEY);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      } catch (e) {}
+    }
+
+    function getVisitorLikedSet() {
+      try {
+        return new Set(JSON.parse(localStorage.getItem(LIKED_STORAGE_KEY) || "[]"));
+      } catch (e) {
+        return new Set();
+      }
+    }
+
+    function saveVisitorLikedSet(set) {
+      try {
+        localStorage.setItem(LIKED_STORAGE_KEY, JSON.stringify([...set]));
+      } catch (e) {}
+    }
+
+    function applyTheme(theme) {
+      const sunIcon = document.getElementById("themeSunIcon");
+      const moonIcon = document.getElementById("themeMoonIcon");
+      if (theme === "light") {
+        document.documentElement.classList.remove("dark");
+        sunIcon.style.display = "none";
+        moonIcon.style.display = "block";
+      } else {
+        document.documentElement.classList.add("dark");
+        sunIcon.style.display = "block";
+        moonIcon.style.display = "none";
+      }
+    }
+
+    async function toggleTheme() {
+      const next = document.documentElement.classList.contains("dark") ? "light" : "dark";
+      applyTheme(next);
+      state.theme = next;
+      await saveStateToDB(state);
+      showToast(`Switched to ${next} mode`);
+    }
+
+    function handleResponsiveBioPlacement() {
+      const isDesktop = window.innerWidth >= 768;
+      const detailsBlock = document.getElementById("profileDetailsBlock");
+      const desktopSlot = document.getElementById("desktopBioSlot");
+      const topSection = document.querySelector(".profile-top-section");
+      const mobileActions = document.querySelector(".mobile-actions-row");
+
+      if (isDesktop) {
+        if (detailsBlock.parentElement !== desktopSlot) {
+          desktopSlot.appendChild(detailsBlock);
+        }
+      } else {
+        if (detailsBlock.parentElement !== topSection) {
+          topSection.insertBefore(detailsBlock, mobileActions);
+        }
+      }
+    }
+
+    function formatBioHtml(text) {
+      const escaped = (text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+      return escaped
+        .replace(/(@[a-zA-Z0-9._]+)/g, '<span class="mention">$1</span>')
+        .replace(/(#[a-zA-Z0-9_]+)/g, '<span class="hashtag">$1</span>');
+    }
+
+    function renderProfile() {
+      applyTheme(state.theme);
+
+      document.getElementById("headerPlayBtn").href = normalizeUrl(state.youtubeUrl, "https://www.youtube.com");
+      document.getElementById("paperPlaneBtn").href = normalizeUrl(state.freelancerUrl, "https://www.freelancer.com");
+
+      const cleanHandle = (state.username || "ajmal_pro").replace(/^@/, "");
+      document.getElementById("headerUsername").textContent = cleanHandle;
+      document.getElementById("desktopUsername").textContent = cleanHandle;
+      document.getElementById("headerLockIcon").style.display = state.isPrivate ? "inline-block" : "none";
+      document.getElementById("desktopLockIcon").style.display = state.isPrivate ? "inline-block" : "none";
+
+      const igUrl = `https://www.instagram.com/${encodeURIComponent(cleanHandle)}/`;
+      document.getElementById("igOfficialBtnDesktop").href = igUrl;
+      document.getElementById("igOfficialBtnMobile").href = igUrl;
+
+      document.getElementById("mobileDisplayName").textContent = state.displayName;
+      document.getElementById("desktopDisplayName").textContent = state.displayName;
+
+      const pfp = state.pfpData || DEFAULT_STATE.pfpData;
+      document.getElementById("profilePfp").src = pfp;
+
+      const noteBubble = document.getElementById("noteBubble");
+      const noteText = (state.noteText || "").trim();
+      if (noteText) {
+        noteBubble.textContent = noteText;
+        noteBubble.style.display = "-webkit-box";
+        document.querySelector(".note-tail-lg").style.display = "block";
+        document.querySelector(".note-tail-sm").style.display = "block";
+        noteBubble.classList.add("has-text");
+      } else {
+        noteBubble.style.display = "none";
+        document.querySelector(".note-tail-lg").style.display = "none";
+        document.querySelector(".note-tail-sm").style.display = "none";
+      }
+
+      document.getElementById("statProjects").textContent = state.projectsCount;
+      document.getElementById("statDesigns").textContent = state.designsCount;
+      document.getElementById("statFollowers").textContent = state.followersCount;
+
+      document.getElementById("bioText").innerHTML = formatBioHtml(state.bio);
+
+      const linksContainer = document.getElementById("linksContainer");
+      const validLinks = Array.isArray(state.links) ? state.links.filter(l => l && l.url) : [];
+      if (validLinks.length > 0) {
+        linksContainer.style.display = "flex";
+        const first = validLinks[0];
+        const anchor = document.getElementById("primaryLinkAnchor");
+        anchor.href = first.url.startsWith("http") ? first.url : "https://" + first.url;
+        anchor.textContent = first.title || first.url.replace(/^https?:\/\//, "");
+        const extraBtn = document.getElementById("extraLinksBtn");
+        if (validLinks.length > 1) {
+          extraBtn.style.display = "inline";
+          extraBtn.textContent = `and ${validLinks.length - 1} more`;
+          extraBtn.onclick = () => openLinksSheet(validLinks);
+        } else {
+          extraBtn.style.display = "none";
+        }
+      } else {
+        linksContainer.style.display = "none";
+      }
+
+      const musicPill = document.getElementById("musicPillBtn");
+      const trackLabel = document.getElementById("musicTrackLabel");
+      if (state.musicTitle && state.musicTitle.trim()) {
+        musicPill.style.display = "inline-flex";
+        trackLabel.textContent = state.musicTitle;
+      } else {
+        musicPill.style.display = "none";
+      }
+
+      renderGrid();
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("postsGrid");
+      grid.innerHTML = "";
+
+      if (activeTab === "showcase") {
+        grid.style.display = "block";
+        grid.innerHTML = `<div class="empty-tab-state">No tagged mentions yet.</div>`;
+        return;
+      }
+
+      const category = activeTab === "videos" ? "videos" : "designs";
+      const sourceArr = category === "videos" ? (state.videos || []) : (state.designs || []);
+      const items = [...sourceArr].sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
+
+      if (items.length === 0) {
+        grid.style.display = "block";
+        grid.innerHTML = category === "videos"
+          ? `<div class="empty-tab-state">No videos posted yet.</div>`
+          : `<div class="empty-tab-state">No designs uploaded yet.</div>`;
+        return;
+      }
+
+      grid.style.display = "grid";
+
+      items.forEach(item => {
+        const cell = document.createElement("div");
+        cell.className = "grid-item";
+        cell.onclick = () => openMediaModal(item.id, category);
+
+        const slides = getItemSlides(item);
+        const firstSlide = slides[0] || { type: "image", src: item.imageData || "" };
+        const isCarousel = slides.length > 1;
+
+        const badges = [];
+        if (item.pinned) {
+          badges.push(`<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3H8v2h1v6l-2 2v2h4v6l1 1 1-1v-6h4v-2l-2-2V5h1V3z"/></svg>`);
+        }
+        if (isCarousel) {
+          badges.push(`<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M3 7v12a2 2 0 0 0 2 2h12"/></svg>`);
+        }
+
+        const badgeHtml = badges.length
+          ? `<div class="grid-badge-top-right">${badges.join("")}</div>`
+          : "";
+
+        const thumbHtml = firstSlide.type === "video"
+          ? `<video src="${firstSlide.src}" autoplay loop muted playsinline preload="metadata"></video>`
+          : `<img src="${firstSlide.src}" alt="${item.title || "Design"}" loading="lazy" />`;
+
+        cell.innerHTML = `
+          ${thumbHtml}
+          ${badgeHtml}
+          <div class="grid-hover-overlay">
+            <span class="hover-stat">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 20.5s-7.5-4.8-9.2-9.2C1.5 8 3.8 4.5 7.3 4.5c2 0 3.7 1.1 4.7 2.6 1-1.5 2.7-2.6 4.7-2.6 3.5 0 5.8 3.5 4.5 6.8-1.7 4.4-9.2 9.2-9.2 9.2z"/>
+              </svg>
+              ${item.likes ?? 0}
+            </span>
+          </div>
+        `;
+        grid.appendChild(cell);
+      });
+    }
+
+    function renderCarouselSlide() {
+      const list = currentOpenCategory === "videos" ? (state.videos || []) : (state.designs || []);
+      const item = list.find(d => d.id === currentOpenItemId);
+      if (!item) return;
+
+      const slides = getItemSlides(item);
+      if (currentSlideIndex < 0) currentSlideIndex = 0;
+      if (currentSlideIndex >= slides.length) currentSlideIndex = slides.length - 1;
+
+      const slide = slides[currentSlideIndex];
+      const stage = document.getElementById("modalCarouselStage");
+      if (slide && slide.type === "video") {
+        stage.innerHTML = `<video src="${slide.src}" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:contain;"></video>`;
+        const vid = stage.querySelector("video");
+        if (vid) vid.play().catch(() => {});
+      } else {
+        stage.innerHTML = `<img id="modalPostImage" src="${slide ? slide.src : ""}" alt="${item.title || "Design"}" style="width:100%;height:100%;object-fit:contain;" />`;
+      }
+
+      const prevBtn = document.getElementById("carouselPrevBtn");
+      const nextBtn = document.getElementById("carouselNextBtn");
+      const dotsWrap = document.getElementById("carouselDots");
+
+      if (slides.length > 1) {
+        prevBtn.style.display = "inline-flex";
+        nextBtn.style.display = "inline-flex";
+        dotsWrap.style.display = "flex";
+        dotsWrap.innerHTML = slides.map((_, i) =>
+          `<span class="carousel-dot ${i === currentSlideIndex ? "active" : ""}"></span>`
+        ).join("");
+      } else {
+        prevBtn.style.display = "none";
+        nextBtn.style.display = "none";
+        dotsWrap.style.display = "none";
+      }
+    }
+
+    function stepCarousel(delta) {
+      const list = currentOpenCategory === "videos" ? (state.videos || []) : (state.designs || []);
+      const item = list.find(d => d.id === currentOpenItemId);
+      if (!item) return;
+      const slides = getItemSlides(item);
+      if (slides.length <= 1) return;
+      currentSlideIndex = (currentSlideIndex + delta + slides.length) % slides.length;
+      renderCarouselSlide();
+    }
+
+    function openMediaModal(itemId, category = "designs") {
+      const list = category === "videos" ? (state.videos || []) : (state.designs || []);
+      const item = list.find(d => d.id === itemId);
+      if (!item) return;
+      currentOpenItemId = itemId;
+      currentOpenCategory = category;
+      currentSlideIndex = 0;
+
+      renderCarouselSlide();
+      document.getElementById("modalUserPfp").src = state.pfpData || DEFAULT_STATE.pfpData;
+      document.getElementById("modalUsername").textContent = (state.username || "ajmal_pro").replace(/^@/, "");
+      document.getElementById("modalCaptionUser").textContent = (state.username || "ajmal_pro").replace(/^@/, "");
+
+      const titleEl = document.getElementById("modalDesignTitle");
+      if (item.title && item.title.trim()) {
+        titleEl.style.display = "block";
+        titleEl.textContent = item.title;
+      } else {
+        titleEl.style.display = "none";
+      }
+
+      document.getElementById("modalCaptionText").textContent = item.caption || "";
+      document.getElementById("modalDateText").textContent = item.date || "";
+
+      updateModalLikeUI(item);
+      document.getElementById("postModalBackdrop").classList.add("open");
+    }
+
+    function updateModalLikeUI(item) {
+      const likedSet = getVisitorLikedSet();
+      const isLiked = likedSet.has(item.id);
+      const likeBtn = document.getElementById("modalLikeBtn");
+      likeBtn.classList.toggle("liked", isLiked);
+      const count = item.likes ?? 0;
+      document.getElementById("modalLikesCount").textContent = `${count} ${count === 1 ? "like" : "likes"}`;
+    }
+
+    async function toggleDesignLike(forceLikeOnly = false) {
+      if (!currentOpenItemId) return;
+      const list = currentOpenCategory === "videos" ? (state.videos || []) : (state.designs || []);
+      const item = list.find(d => d.id === currentOpenItemId);
+      if (!item) return;
+
+      const likedSet = getVisitorLikedSet();
+      const alreadyLiked = likedSet.has(item.id);
+
+      if (forceLikeOnly && alreadyLiked) {
+        triggerHeartBurst();
+        return;
+      }
+
+      if (alreadyLiked) {
+        likedSet.delete(item.id);
+        item.likes = Math.max(0, (item.likes ?? 0) - 1);
+      } else {
+        likedSet.add(item.id);
+        item.likes = (item.likes ?? 0) + 1;
+        triggerHeartBurst();
+      }
+
+      saveVisitorLikedSet(likedSet);
+      updateModalLikeUI(item);
+      renderGrid();
+      await saveStateToDB(state);
+
+      if ("BroadcastChannel" in window) {
+        const bc = new BroadcastChannel(CHANNEL_NAME);
+        bc.postMessage({ type: "PORTFOLIO_UPDATED" });
+      }
+    }
+
+    function triggerHeartBurst() {
+      const heart = document.getElementById("doubleTapHeart");
+      heart.classList.add("pop");
+      setTimeout(() => heart.classList.remove("pop"), 650);
+    }
+
+    function closeDesignModal() {
+      currentOpenItemId = null;
+      document.getElementById("modalCarouselStage").innerHTML = "";
+      document.getElementById("postModalBackdrop").classList.remove("open");
+    }
+
+    function openLinksSheet(links) {
+      const body = document.getElementById("linksSheetBody");
+      if (!links || links.length === 0) {
+        body.innerHTML = `<div style="padding: 20px; text-align: center; color: var(--text-secondary); font-size: 14px;">No links added yet.</div>`;
+      } else {
+        body.innerHTML = links.map(l => {
+          const href = l.url.startsWith("http") ? l.url : "https://" + l.url;
+          return `<a class="links-sheet-item" href="${href}" target="_blank" rel="noopener noreferrer">
+            <span>${l.title || l.url}</span>
+            <span style="color: var(--text-secondary); font-size: 13px;">&nearr;</span>
+          </a>`;
+        }).join("");
+      }
+      document.getElementById("linksModalBackdrop").classList.add("open");
+    }
+
+    function syncPlaybackIcons(playing) {
+      document.getElementById("musicPlayIcon").style.display = playing ? "none" : "inline-flex";
+      document.getElementById("musicEqIcon").style.display = playing ? "inline-flex" : "none";
+    }
+
+    function toggleMusicPlayback() {
+      if (isPlayingAudio) {
+        isPlayingAudio = false;
+        audioEl.pause();
+        if (synthInterval) {
+          clearInterval(synthInterval);
+          synthInterval = null;
+        }
+        syncPlaybackIcons(false);
+        return;
+      }
+
+      isPlayingAudio = true;
+      syncPlaybackIcons(true);
+
+      if (state.musicAudioData && state.musicAudioData.trim()) {
+        audioEl.src = state.musicAudioData;
+        audioEl.play().catch(() => startFallbackSynth());
+        audioEl.onended = () => {
+          isPlayingAudio = false;
+          syncPlaybackIcons(false);
+        };
+      } else {
+        startFallbackSynth();
+      }
+    }
+
+    function startFallbackSynth() {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const notes = [261.63, 311.13, 392.0, 466.16, 392.0, 311.13];
+        let step = 0;
+        const playTone = () => {
+          if (!isPlayingAudio) return;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.value = notes[step % notes.length];
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.42);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.44);
+          step++;
+        };
+        playTone();
+        synthInterval = setInterval(playTone, 460);
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2500);
+    }
+
+    function copyShareLink() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+      }
+      showToast("Profile link copied");
+    }
+
+    document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+    document.getElementById("musicPillBtn").addEventListener("click", toggleMusicPlayback);
+
+    document.getElementById("carouselPrevBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepCarousel(-1);
+    });
+
+    document.getElementById("carouselNextBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      stepCarousel(1);
+    });
+
+    // Touch Swipe Support on Carousel Media Viewer
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const modalMediaEl = document.getElementById("modalMediaContainer");
+
+    modalMediaEl.addEventListener("touchstart", (e) => {
+      if (e.touches && e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    modalMediaEl.addEventListener("touchend", (e) => {
+      if (!e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+        stepCarousel(dx < 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    document.addEventListener("keydown", (e) => {
+      if (!currentOpenItemId) return;
+      if (e.key === "ArrowLeft") stepCarousel(-1);
+      if (e.key === "ArrowRight") stepCarousel(1);
+      if (e.key === "Escape") closeDesignModal();
+    });
+
+    document.getElementById("modalLikeBtn").addEventListener("click", () => toggleDesignLike(false));
+    modalMediaEl.addEventListener("dblclick", () => toggleDesignLike(true));
+    document.getElementById("closeModalBtn").addEventListener("click", closeDesignModal);
+    document.getElementById("postModalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "postModalBackdrop") closeDesignModal();
+    });
+    document.getElementById("closeLinksModalBtn").addEventListener("click", () => {
+      document.getElementById("linksModalBackdrop").classList.remove("open");
+    });
+    document.getElementById("linksModalBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "linksModalBackdrop") {
+        document.getElementById("linksModalBackdrop").classList.remove("open");
+      }
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTab = btn.dataset.tab;
+        renderGrid();
+      });
+    });
+
+    if ("BroadcastChannel" in window) {
+      const bc = new BroadcastChannel(CHANNEL_NAME);
+      bc.onmessage = async (event) => {
+        if (event.data && event.data.type === "PORTFOLIO_UPDATED") {
+          const localState = await loadStateFromDB();
+          if (localState) {
+            state = localState;
+            renderProfile();
+            if (currentOpenItemId) {
+              const list = currentOpenCategory === "videos" ? (state.videos || []) : (state.designs || []);
+              const d = list.find(item => item.id === currentOpenItemId);
+              if (d) {
+                updateModalLikeUI(d);
+                renderCarouselSlide();
+              }
+            }
+          }
+        }
+      };
+    }
+
+    window.addEventListener("resize", handleResponsiveBioPlacement);
+
+    (async () => {
+      handleResponsiveBioPlacement();
+      const remoteState = await loadStateFromGitHubJson();
+      if (remoteState) {
+        state = remoteState;
+      } else {
+        const localState = await loadStateFromDB();
+        state = localState || structuredClone(DEFAULT_STATE);
+      }
+      renderProfile();
+    })();
+  </script>
+</body>
+</html>
