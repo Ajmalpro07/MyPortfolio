@@ -4,7 +4,7 @@
   "username": "ajmal_pro07",
   "displayName": "Ajmal Khan",
   "pfpData": "./assets/avatar.jpg",
-  "noteText": "Hellowie !!!",
+  "noteText": "~ Kawaiiii :-p ~",
   "projectsCount": "0",
   "designsCount": "9",
   "followersCount": "536",
@@ -137,20 +137,25 @@
       "date": "Feb 2026"
     },
     {
-      "id": "d_1795881158361",
-      "imageData": "./assets/d_1795881158361_slide_1.png",
+      "id": "d_1795937997350",
+      "imageData": "./assets/d_1795937997350_slide_1.png",
       "slides": [
         {
           "type": "image",
-          "src": "./assets/d_1795881158361_slide_1.png",
-          "name": "VideoEditPoster.png"
+          "src": "./assets/d_1795937997350_slide_1.png",
+          "name": "WebopsFront.png"
+        },
+        {
+          "type": "image",
+          "src": "./assets/d_1795937997350_slide_2.png",
+          "name": "WebopsHarish.png"
         }
       ],
       "pinned": false,
-      "title": "Video Editing Contest",
-      "caption": "This was a design made for a Video Editing Contest which ended up being cancelled last minute  ;-;\n\nI wanted to try a more painted, semi-realistic design that looked royal cuz that's what my pinterest aesthetic was showing me around that time :-I\n\nWe'll after a lot of messing-around with shadows, noise, and the filter gallery i was able to achieve a design that spoke multiple feelings <3\n\nDefinitely a lot of color going on around !\n\nIt was a Wonderous design and my best work at that time for the effort  :-)",
+      "title": "Webops Reveal Poster",
+      "caption": "This post was made to reveal the Web Development team of Aaveg 26'  :-0\n\nThis was the most Theme-hailing design i have ever made !!!\n\nIt is all over the place with Traditional-Desi style and Bright-Grand colours as if a Mural-Graffiti or Rangoli had come to life <3\n\nI had to do justice to the Swag and Sexy of Indian maximalism and this Design was Born with 'Pure Love for the Land'\n\nDefinitely the Most Playful design i had made  ;-P  You agree ?",
       "likes": 0,
-      "date": "Jan 2026"
+      "date": "Mar 2026"
     },
     {
       "id": "d_1795936242290",
@@ -202,6 +207,22 @@
       "caption": "There is Something about designing a T-shirt that always has my interest piqued !!!\n\nThis design was made for the members of Aaveg 26' (Myself included) to be worn in the Big Days of the fest OwO\n\nOur theme was a very Desi-feeling Indian-nostalgia x Cultural Feel  ;-P\n\nSo , i wanted it to feel Homely, Personal and Nostalgic  : )\n\nI hand-drew every element in the t-shirt, took it to software and arranged it in harmony  ;-)\n\nEvery team got a different set of elements and some inside-jokes on their design - cuz i am obsessed! with Attention-to-Detail :-P\n\nThe t-shirt came out so well, and to see a Hundred people wearing a design you put your Heart into is just - Unexplainable <3\n\nWonderful Design. Love it every bit - OwO",
       "likes": 0,
       "date": "Feb 2026"
+    },
+    {
+      "id": "d_1795881158361",
+      "imageData": "./assets/d_1795881158361_slide_1.png",
+      "slides": [
+        {
+          "type": "image",
+          "src": "./assets/d_1795881158361_slide_1.png",
+          "name": "VideoEditPoster.png"
+        }
+      ],
+      "pinned": false,
+      "title": "Video Editing Contest",
+      "caption": "This was a design made for a Video Editing Contest which ended up being cancelled last minute  ;-;\n\nI wanted to try a more painted, semi-realistic design that looked royal cuz that's what my pinterest aesthetic was showing me around that time :-I\n\nWe'll after a lot of messing-around with shadows, noise, and the filter gallery i was able to achieve a design that spoke multiple feelings <3\n\nDefinitely a lot of color going on around !\n\nIt was a Wonderous design and my best work at that time for the effort  :-)",
+      "likes": 0,
+      "date": "Jan 2026"
     },
     {
       "id": "d_1795878558661",
