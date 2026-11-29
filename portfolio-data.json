@@ -180,7 +180,7 @@
         {
           "type": "image",
           "src": "./assets/d_1795937997350_slide_2.png",
-          "name": "WebopsHarish.png"
+          "name": "Webops.png"
         }
       ],
       "pinned": false,
@@ -193,6 +193,11 @@
       "id": "d_1795936242290",
       "imageData": "./assets/d_1795936242290_slide_1.png",
       "slides": [
+        {
+          "type": "image",
+          "src": "./assets/d_1795936242290_slide_1.png",
+          "name": "Group 1.png"
+        },
         {
           "type": "image",
           "src": "./assets/d_1795936242290_slide_1.png",
@@ -300,7 +305,7 @@
         {
           "type": "image",
           "src": "./assets/d_1795941993856_slide_1.png",
-          "name": "FPTBadge - Copy.png"
+          "name": "fptbadgeeh.png"
         }
       ],
       "pinned": false,
